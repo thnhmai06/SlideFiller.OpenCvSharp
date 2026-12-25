@@ -1,4 +1,4 @@
-name: SlideGenerator Runtimes
+name: SlideFiller Runtimes
 
 on:
   release:
@@ -213,7 +213,7 @@ jobs:
           ldd "${{ matrix.libsrc }}"
           needed=$(objdump -T "${{ matrix.libsrc }}" | grep -oE 'GLIBC_[0-9.]+' | sort -Vu | tail -1)
           echo "Needs $needed"
-          # SlideGenerator is packed on Ubuntu 22.04, which has glibc 2.35.
+          # SlideFiller is packed on Ubuntu 22.04, which has glibc 2.35.
           [ "$(printf '%s\n' "$needed" GLIBC_2.35 | sort -V | tail -1)" = GLIBC_2.35 ]
 
       # ── Pack NuGet ────────────────────────────────────────────────
