@@ -6,10 +6,11 @@ on:
   push:
     branches:
       - main
+      - 4.x
 
 env:
   DEBIAN_FRONTEND: noninteractive
-  OPENCV_VERSION: 4.13.0
+  OPENCV_VERSION: 4.14.0
   EM_VERSION: 4.0.23
   EM_CACHE_FOLDER: 'emsdk-cache'
 
