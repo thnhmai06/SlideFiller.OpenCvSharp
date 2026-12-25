@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "NuGet package version (e.g. 4.13.0.20260531 or 0.0.1-test)"
+        description: "NuGet package version (e.g. 4.14.0.20261127 or 0.0.1-test)"
         required: true
         default: "0.0.1-test"
       push:
@@ -18,7 +18,7 @@ on:
       - main
 
 env:
-  OPENCV_VERSION: "4.13.0"
+  OPENCV_VERSION: "4.14.0"
 
 jobs:
   build:
@@ -43,13 +43,13 @@ jobs:
             libdest: nuget/OpenCvSharpExtern.dll
 
           - rid: linux-x64
-            os: ubuntu-24.04
+            os: ubuntu-22.04 # the oldest one: the library needs the glibc it was built with
             csproj: OpenCvSharp4.official.runtime.linux-x64.csproj
             libsrc: src/build/OpenCvSharpExtern/libOpenCvSharpExtern.so
             libdest: nuget/libOpenCvSharpExtern.so
 
           - rid: linux-arm64
-            os: ubuntu-24.04-arm
+            os: ubuntu-22.04-arm
             csproj: OpenCvSharp4.runtime.linux-arm64.csproj
             libsrc: src/build/OpenCvSharpExtern/libOpenCvSharpExtern.so
             libdest: nuget/libOpenCvSharpExtern.so
@@ -209,7 +209,12 @@ jobs:
 
       - name: Verify native lib (Linux)
         if: runner.os == 'Linux'
-        run: ldd "${{ matrix.libsrc }}" || true
+        run: |
+          ldd "${{ matrix.libsrc }}"
+          needed=$(objdump -T "${{ matrix.libsrc }}" | grep -oE 'GLIBC_[0-9.]+' | sort -Vu | tail -1)
+          echo "Needs $needed"
+          # SlideGenerator is packed on Ubuntu 22.04, which has glibc 2.35.
+          [ "$(printf '%s\n' "$needed" GLIBC_2.35 | sort -V | tail -1)" = GLIBC_2.35 ]
 
       # ── Pack NuGet ────────────────────────────────────────────────
       - name: Resolve version

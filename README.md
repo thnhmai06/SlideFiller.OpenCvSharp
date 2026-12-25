@@ -58,30 +58,30 @@ dotnet nuget add source https://nuget.pkg.github.com/thnhmai06/index.json \
 Add `OpenCvSharp4` (managed) from nuget.org and the runtime package for your platform:
 
 ```xml
-<PackageReference Include="OpenCvSharp4" Version="4.13.0.*" />
+<PackageReference Include="OpenCvSharp4" Version="4.14.0.*" />
 
 <!-- Windows x64 -->
-<PackageReference Include="SlideGenerator.OpenCvSharp4.runtime.win-x64" Version="4.13.0.*"
+<PackageReference Include="SlideGenerator.OpenCvSharp4.runtime.win-x64" Version="4.14.0.*"
     Condition="'$(RuntimeIdentifier)' == 'win-x64' or ('$(RuntimeIdentifier)' == '' and $([MSBuild]::IsOSPlatform('Windows')))" />
 
 <!-- Windows ARM64 -->
-<PackageReference Include="SlideGenerator.OpenCvSharp4.runtime.win-arm64" Version="4.13.0.*"
+<PackageReference Include="SlideGenerator.OpenCvSharp4.runtime.win-arm64" Version="4.14.0.*"
     Condition="'$(RuntimeIdentifier)' == 'win-arm64'" />
 
 <!-- Linux x64 -->
-<PackageReference Include="SlideGenerator.OpenCvSharp4.runtime.linux-x64" Version="4.13.0.*"
+<PackageReference Include="SlideGenerator.OpenCvSharp4.runtime.linux-x64" Version="4.14.0.*"
     Condition="'$(RuntimeIdentifier)' == 'linux-x64'" />
 
 <!-- Linux ARM64 -->
-<PackageReference Include="SlideGenerator.OpenCvSharp4.runtime.linux-arm64" Version="4.13.0.*"
+<PackageReference Include="SlideGenerator.OpenCvSharp4.runtime.linux-arm64" Version="4.14.0.*"
     Condition="'$(RuntimeIdentifier)' == 'linux-arm64'" />
 
 <!-- macOS x64 -->
-<PackageReference Include="SlideGenerator.OpenCvSharp4.runtime.osx-x64" Version="4.13.0.*"
+<PackageReference Include="SlideGenerator.OpenCvSharp4.runtime.osx-x64" Version="4.14.0.*"
     Condition="'$(RuntimeIdentifier)' == 'osx-x64'" />
 
 <!-- macOS ARM64 -->
-<PackageReference Include="SlideGenerator.OpenCvSharp4.runtime.osx-arm64" Version="4.13.0.*"
+<PackageReference Include="SlideGenerator.OpenCvSharp4.runtime.osx-arm64" Version="4.14.0.*"
     Condition="'$(RuntimeIdentifier)' == 'osx-arm64'" />
 ```
 
@@ -90,15 +90,15 @@ Add `OpenCvSharp4` (managed) from nuget.org and the runtime package for your pla
 Releases are produced by the [`slidegenerator-runtimes.yml`](.github/workflows/slidegenerator-runtimes.yml) workflow.
 
 - **Trigger**: GitHub Release (published) or manual `workflow_dispatch`
-- **OpenCV version**: 4.13.0 (git submodule, built from source — static, self-contained)
+- **OpenCV version**: 4.14.0 (git submodule, built from source — static, self-contained)
 - **cmake options**: [`cmake/opencv_build_options_yunet.cmake`](cmake/opencv_build_options_yunet.cmake)
 
 | Platform | Runner |
 |----------|--------|
 | win-x64 | `windows-latest` |
 | win-arm64 | `windows-11-arm` |
-| linux-x64 | `ubuntu-24.04` |
-| linux-arm64 | `ubuntu-24.04-arm` |
+| linux-x64 | `ubuntu-22.04` |
+| linux-arm64 | `ubuntu-22.04-arm` |
 | osx-x64 | `macos-26-intel` |
 | osx-arm64 | `macos-26` |
 
