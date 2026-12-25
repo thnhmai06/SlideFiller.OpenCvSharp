@@ -37,7 +37,7 @@ jobs:
           - rid: win-arm64
             os: windows-11-arm
             cmake_arch: ARM64
-            vs_generator: "Visual Studio 17 2022"
+            vs_generator: "Visual Studio 18 2026"
             csproj: OpenCvSharp4.runtime.win-arm64.csproj
             libsrc: src/build/OpenCvSharpExtern/Release/OpenCvSharpExtern.dll
             libdest: nuget/OpenCvSharpExtern.dll
