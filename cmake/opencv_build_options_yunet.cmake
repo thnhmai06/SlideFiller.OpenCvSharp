@@ -37,6 +37,8 @@ set(WITH_TESSERACT OFF CACHE BOOL "" FORCE)
 set(WITH_OPENCL    OFF CACHE BOOL "" FORCE)
 set(WITH_ITT       OFF CACHE BOOL "" FORCE)
 set(BUILD_ITT      OFF CACHE BOOL "" FORCE)
+# Finding faces is not faster with Intel IPP, which adds more than 20 MB on x64.
+set(WITH_IPP       OFF CACHE BOOL "" FORCE)
 
 # BMP is the only format the app reads with OpenCV, and imgcodecs always has it. libvips reads the others.
 # WITH_* = OFF prevents CMake from finding system libs: with libavif from Homebrew, the library loaded only on Macs that
