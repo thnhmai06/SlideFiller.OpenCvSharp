@@ -19,6 +19,7 @@ on:
 
 env:
   OPENCV_VERSION: "4.14.0"
+  MACOSX_DEPLOYMENT_TARGET: "14.0" # that of the runtime of .NET 11
 
 jobs:
   build:
@@ -101,7 +102,7 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: ${{ github.workspace }}/opencv_artifacts
-          key: opencv-yunet-${{ env.OPENCV_VERSION }}-${{ matrix.rid }}-${{ hashFiles('cmake/opencv_build_options_yunet.cmake') }}
+          key: opencv-yunet-${{ env.OPENCV_VERSION }}-${{ matrix.rid }}-${{ env.MACOSX_DEPLOYMENT_TARGET }}-${{ hashFiles('cmake/opencv_build_options_yunet.cmake') }}
 
       # ── Configure OpenCV (Windows) ────────────────────────────────
       - name: Configure OpenCV (Windows)
@@ -151,7 +152,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: ${{ github.workspace }}/opencv_artifacts
-          key: opencv-yunet-${{ env.OPENCV_VERSION }}-${{ matrix.rid }}-${{ hashFiles('cmake/opencv_build_options_yunet.cmake') }}
+          key: opencv-yunet-${{ env.OPENCV_VERSION }}-${{ matrix.rid }}-${{ env.MACOSX_DEPLOYMENT_TARGET }}-${{ hashFiles('cmake/opencv_build_options_yunet.cmake') }}
 
       # ── Build OpenCvSharpExtern (Windows) ─────────────────────────
       - name: Build OpenCvSharpExtern (Windows)
@@ -171,6 +172,7 @@ jobs:
             -D NO_HIGHGUI=ON `
             -D NO_PHOTO=ON `
             -D NO_BARCODE=ON `
+            -D NO_ML=ON `
             -D NO_INSTALL_TO_TEST=ON
           cmake --build src/build --config Release -j 4
 
@@ -195,6 +197,7 @@ jobs:
             -D NO_HIGHGUI=ON \
             -D NO_PHOTO=ON \
             -D NO_BARCODE=ON \
+            -D NO_ML=ON \
             $EXTRA_ARGS
           cmake --build src/build -j$(nproc 2>/dev/null || sysctl -n hw.ncpu)
 
@@ -206,6 +209,11 @@ jobs:
           otool -L "${{ matrix.libsrc }}"
           echo "=== arch ==="
           file "${{ matrix.libsrc }}"
+          # Only what every Mac has: a library of Homebrew exists on the build machine and not at a user's.
+          foreign=$(otool -L "${{ matrix.libsrc }}" | tail -n +2 | awk '{ print $1 }' |
+            grep -vE '^(/usr/lib/|/System/Library/|@rpath/libOpenCvSharpExtern\.dylib$)' || true)
+          [ -z "$foreign" ] || { echo "::error::Needs $foreign"; exit 1; }
+          otool -l "${{ matrix.libsrc }}" | grep -q "minos $MACOSX_DEPLOYMENT_TARGET$"
 
       - name: Verify native lib (Linux)
         if: runner.os == 'Linux'
