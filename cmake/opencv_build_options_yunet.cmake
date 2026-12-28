@@ -1,5 +1,5 @@
 # CMake initial cache for OpenCV slim build targeting YuNet face detection.
-# Modules: core, imgproc, imgcodecs, calib3d, features2d, flann, dnn, ml, objdetect
+# Modules: core, imgproc, imgcodecs, calib3d, features2d, flann, dnn, objdetect
 # Used via: cmake -C cmake/opencv_build_options_yunet.cmake -S opencv ...
 # Platform-specific settings (CMAKE_INSTALL_PREFIX, generator, arch) passed by workflow.
 
@@ -8,8 +8,8 @@ set(BUILD_SHARED_LIBS OFF     CACHE BOOL   "" FORCE)
 set(ENABLE_CXX11      ON      CACHE BOOL   "" FORCE)
 
 # Module subset — includes calib3d/features2d/flann because objdetect (QR) depends on them.
-# dnn is required for YuNet .onnx inference. ml included to avoid objdetect link issues.
-set(BUILD_LIST "core,imgproc,imgcodecs,calib3d,features2d,flann,dnn,ml,objdetect" CACHE STRING "" FORCE)
+# dnn is required for YuNet .onnx inference. Without ml, OpenCvSharpExtern needs NO_ML.
+set(BUILD_LIST "core,imgproc,imgcodecs,calib3d,features2d,flann,dnn,objdetect" CACHE STRING "" FORCE)
 
 # Enable DNN + bundled Protobuf (required for .onnx model loading by FaceDetectorYN)
 set(BUILD_opencv_dnn ON  CACHE BOOL "" FORCE)
@@ -34,11 +34,16 @@ set(WITH_GSTREAMER OFF CACHE BOOL "" FORCE)
 set(WITH_GTK       OFF CACHE BOOL "" FORCE)
 set(WITH_ADE       OFF CACHE BOOL "" FORCE)
 set(WITH_TESSERACT OFF CACHE BOOL "" FORCE)
+set(WITH_OPENCL    OFF CACHE BOOL "" FORCE)
+set(WITH_ITT       OFF CACHE BOOL "" FORCE)
+set(BUILD_ITT      OFF CACHE BOOL "" FORCE)
 
-# PNG-only image codec: app converts all input to PNG bytes before calling OpenCV.
-# WITH_* = OFF prevents CMake from finding system libs (avoids e.g. Mono tiff.h conflict on macOS).
+# BMP is the only format the app reads with OpenCV, and imgcodecs always has it. libvips reads the others.
+# WITH_* = OFF prevents CMake from finding system libs: with libavif from Homebrew, the library loaded only on Macs that
+# have it too.
 set(BUILD_ZLIB ON  CACHE BOOL "" FORCE)
-set(BUILD_PNG  ON  CACHE BOOL "" FORCE)
+set(WITH_PNG   OFF CACHE BOOL "" FORCE)
+set(BUILD_PNG  OFF CACHE BOOL "" FORCE)
 set(WITH_JPEG  OFF CACHE BOOL "" FORCE)
 set(BUILD_JPEG OFF CACHE BOOL "" FORCE)
 set(WITH_TIFF  OFF CACHE BOOL "" FORCE)
@@ -47,3 +52,10 @@ set(WITH_WEBP  OFF CACHE BOOL "" FORCE)
 set(BUILD_WEBP OFF CACHE BOOL "" FORCE)
 set(WITH_OPENJPEG  OFF CACHE BOOL "" FORCE)
 set(WITH_OPENEXR   OFF CACHE BOOL "" FORCE)
+set(WITH_JASPER    OFF CACHE BOOL "" FORCE)
+set(WITH_AVIF      OFF CACHE BOOL "" FORCE)
+set(WITH_IMGCODEC_GIF       OFF CACHE BOOL "" FORCE)
+set(WITH_IMGCODEC_HDR       OFF CACHE BOOL "" FORCE)
+set(WITH_IMGCODEC_SUNRASTER OFF CACHE BOOL "" FORCE)
+set(WITH_IMGCODEC_PXM       OFF CACHE BOOL "" FORCE)
+set(WITH_IMGCODEC_PFM       OFF CACHE BOOL "" FORCE)
